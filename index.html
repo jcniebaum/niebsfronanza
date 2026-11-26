@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Niebsfronanza, Second Edition</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description"
+    content="Niebsfronanza, Second Edition at Cascade Meadows Camp, July 1–6, 2027. RSVP with the nights you're staying, who's coming and how you're getting there.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!--
+  EDITING TIPS
+  - Anything wrapped in <span class="tbd">…</span> is a placeholder. Replace the whole span with your text.
+  - Trip dates and the "What would help?" choices for parents live in config.js.
+-->
+  <header class="topbar">
+    <div class="wrap">
+      <nav class="nav" aria-label="Pages">
+        <a href="./" aria-current="page">RSVP</a>
+        <a href="info.html">Info</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap sign-zone">
+      <div class="sign">
+        <h1 class="sign-title">Niebsfronanza, Second&nbsp;Edition</h1>
+        <dl class="sign-facts">
+          <div>
+            <dt>Dates</dt>
+            <dd>Thu Jul 1 – Tue Jul 6, 2027</dd>
+          </div>
+          <div>
+            <dt>Stay</dt>
+            <dd>As many nights as you want!</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>Cascade Meadows Camp</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!--
+    PHOTOS: put your image files in an "images" folder, then replace each
+    <div class="photo-slot">…</div> with a line like this:
+      <img src="images/meadow.jpg" alt="Short description of the photo">
+    One photo fills the width. Two or three sit side by side (they stack on phones).
+  -->
+    <div class="wrap photos-zone">
+      <div class="photos">
+        <img src="images/niebs-crew.jpg" alt="Thornton and Jesse, grinning with a post-run fervor." width="886"
+          height="886">
+      </div>
+    </div>
+
+    <div class="wrap stack">
+      <section class="intro" aria-label="About the trip">
+        <p>Hello Family and Friends! Niebsfronanza, Second Edition, is approaching! WE ARE TURNING 40! Please help us
+          sort out rides,
+          lodging, etc., by providing the RSVP info below.</p>
+        <p>We’ve booked a retreat in the Cascade Mountains, with bunk houses, camping spaces, and plenty of places to
+          hang out.</p>
+        <p>WE ARE VERY EXCITED.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#register">RSVP</a>
+          <a class="btn btn-ghost" href="info.html">Info</a>
+        </div>
+      </section>
+
+      <section id="register" class="guide-section" aria-labelledby="register-h">
+        <h2 id="register-h">RSVP</h2>
+
+        <div class="register">
+          <p class="notice" id="preview-notice" hidden>Preview mode. RSVPs aren’t saved until the Google Sheet is
+            connected (see README).</p>
+
+          <form id="rsvp-form" novalidate>
+            <fieldset>
+              <legend>You</legend>
+              <div class="fields">
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                    <span class="hint">Use the same email to change your RSVP later.</span>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone <span class="opt">(optional)</span></label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel">
+                    <span class="hint">Helps us connect drivers and riders.</span>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset id="fs-status">
+              <legend>Can you make it?</legend>
+              <div class="fields">
+                <div class="seg" role="radiogroup" aria-label="Can you make it?">
+                  <label class="tile"><input type="radio" name="status" value="yes" id="status-yes"><span
+                      class="tile-body">I’m in</span></label>
+                  <label class="tile"><input type="radio" name="status" value="maybe" id="status-maybe"><span
+                      class="tile-body">Maybe</span></label>
+                  <label class="tile"><input type="radio" name="status" value="no" id="status-no"><span
+                      class="tile-body">Can’t make it</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div id="coming-only">
+              <fieldset id="fs-nights">
+                <legend>What nights will you be staying?</legend>
+                <div class="fields">
+                  <p class="hint">Tap which nights you’ll be at camp</p>
+                  <div class="pick" id="pick" role="group" aria-label="Nights at camp"></div>
+                  <p class="range-note" id="range-note" aria-live="polite"></p>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Who’s coming</legend>
+                <div class="fields">
+                  <div class="steppers">
+                    <div class="field">
+                      <label for="adults">Adults <span class="opt">(including you)</span></label>
+                      <div class="stepper">
+                        <button type="button" data-step="-1" data-for="adults" aria-label="One fewer adult">−</button>
+                        <input id="adults" name="adults" type="number" inputmode="numeric" min="0" max="30" value="1">
+                        <button type="button" data-step="1" data-for="adults" aria-label="One more adult">+</button>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="kids">Kids</label>
+                      <div class="stepper">
+                        <button type="button" data-step="-1" data-for="kids" aria-label="One fewer kid">−</button>
+                        <input id="kids" name="kids" type="number" inputmode="numeric" min="0" max="30" value="0">
+                        <button type="button" data-step="1" data-for="kids" aria-label="One more kid">+</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field" id="others-field">
+                    <label for="groupNames">Who’s with you? <span class="opt">(optional)</span></label>
+                    <input id="groupNames" name="groupNames" type="text"
+                      placeholder="Names of the others in your group">
+                  </div>
+
+                  <div class="subpanel" id="panel-kids" hidden>
+                    <p class="subpanel-title">For the kids</p>
+                    <div class="field">
+                      <label for="kidAges">Their ages</label>
+                      <input id="kidAges" name="kidAges" type="text" placeholder="e.g. 2 and 6">
+                    </div>
+                    <div class="field">
+                      <span class="label" id="kidhelp-label">What would help? <span class="opt">(tap any)</span></span>
+                      <div class="chips" id="kid-help" role="group" aria-labelledby="kidhelp-label"></div>
+                    </div>
+                    <div class="field">
+                      <label for="kidNotes">Anything else we should know? <span class="opt">(optional)</span></label>
+                      <input id="kidNotes" name="kidNotes" type="text" placeholder="Nap times, bedtimes, sleep setup">
+                    </div>
+                    <p class="hint">More about bringing kiddos on the <a href="info.html#kids">Info</a> page.</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset id="fs-from">
+                <legend>Leaving from</legend>
+                <div class="fields">
+                  <div class="seg" role="radiogroup" aria-label="Leaving from">
+                    <label class="tile"><input type="radio" name="from" value="Portland" id="from-portland"><span
+                        class="tile-body">Portland</span></label>
+                    <label class="tile"><input type="radio" name="from" value="Seattle" id="from-seattle"><span
+                        class="tile-body">Seattle</span></label>
+                    <label class="tile"><input type="radio" name="from" value="other" id="from-other"><span
+                        class="tile-body">Other</span></label>
+                  </div>
+                  <div class="field" id="from-other-field" hidden>
+                    <label for="fromOther">Other:</label>
+                    <input id="fromOther" name="fromOther" type="text" placeholder="City or town">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Getting there</legend>
+                <div class="fields">
+                  <div class="choices" role="radiogroup" aria-label="Getting there">
+                    <label class="tile"><input type="radio" name="travel" value="driving-room" id="travel-room"><span
+                        class="tile-body"><strong>I’m driving and have room</strong><small>I can give
+                          rides</small></span></label>
+                    <label class="tile"><input type="radio" name="travel" value="driving-full" id="travel-full"><span
+                        class="tile-body"><strong>I’m driving, car is full</strong><small>Got my own way
+                          there</small></span></label>
+                    <label class="tile"><input type="radio" name="travel" value="need-ride" id="travel-need"><span
+                        class="tile-body"><strong>I need a ride</strong><small>We’ll match you with a
+                          driver</small></span></label>
+                    <label class="tile"><input type="radio" name="travel" value="unsure" id="travel-unsure"><span
+                        class="tile-body"><strong>Still figuring it out</strong><small>You can update this
+                          later</small></span></label>
+                  </div>
+
+                  <div class="subpanel" id="panel-room" hidden>
+                    <div class="field">
+                      <label for="seatsOffered">Open seats for others</label>
+                      <div class="stepper">
+                        <button type="button" data-step="-1" data-for="seatsOffered"
+                          aria-label="One fewer seat">−</button>
+                        <input id="seatsOffered" name="seatsOffered" type="number" inputmode="numeric" min="1" max="12"
+                          value="2">
+                        <button type="button" data-step="1" data-for="seatsOffered"
+                          aria-label="One more seat">+</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="subpanel" id="panel-need" hidden>
+                    <div class="field">
+                      <label for="seatsNeeded">Seats you need</label>
+                      <div class="stepper">
+                        <button type="button" data-step="-1" data-for="seatsNeeded"
+                          aria-label="One fewer seat">−</button>
+                        <input id="seatsNeeded" name="seatsNeeded" type="number" inputmode="numeric" min="1" max="12"
+                          value="1">
+                        <button type="button" data-step="1" data-for="seatsNeeded" aria-label="One more seat">+</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset>
+              <legend id="notes-legend">Anything else</legend>
+              <div class="fields">
+                <textarea id="notes" name="notes" aria-labelledby="notes-legend"
+                  placeholder="Allergies, questions, anything we should know"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="honey" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="submit-row">
+              <div class="form-error" id="form-error" role="alert" hidden></div>
+              <div class="actions">
+                <button class="btn btn-primary" type="submit" id="submit">Complete RSVP</button>
+              </div>
+              <p class="hint">Plans change. Come back any time and submit again with the same email to update your RSVP.
+              </p>
+            </div>
+          </form>
+
+          <div class="done" id="done" tabindex="-1" hidden>
+            <p class="done-kicker" id="done-kicker">RSVP received</p>
+            <h3 id="done-title">Thanks!</h3>
+            <ul class="done-list" id="done-list"></ul>
+            <p class="hint" id="done-note"></p>
+            <div class="actions">
+              <button class="btn btn-ghost" type="button" id="edit">Change my RSVP</button>
+              <a class="btn btn-ghost" href="info.html">Info</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="contact">
+        <p>Thornton: <a href="tel:+19134843296">(913) 484-3296</a> | <a
+            href="mailto:thornton.thompson@gmail.com">thornton.thompson@gmail.com</a></p>
+        <p>Jesse: <a href="tel:+19162968170">(916) 296-8170</a> | <a
+            href="mailto:jniebaum@gmail.com">jniebaum@gmail.com</a></p>
+      </div>
+      <a href="info.html">Info</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
